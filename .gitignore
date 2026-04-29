@@ -1,0 +1,57 @@
+# Unity generated folders
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+[Uu]ser[Ss]ettings/
+
+# Addressables and generated asset bundles
+Assets/AssetBundles*/
+Assets/StreamingAssets/aa*
+
+# Visual Studio, Rider, and VS Code
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Unity and IDE generated project files
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.tmp
+*.stackdump
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Plastic SCM local data
+.plastic/
+
+# Crash reports and diagnostics
+sysinfo.txt
+mono_crash.*
+
+# Generated APK/AAB/Xcode/Gradle outputs
+*.apk
+*.aab
+*.unitypackage
+*.gradle
+*.xcworkspace
+*.xcuserstate

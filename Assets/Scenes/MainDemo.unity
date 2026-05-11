@@ -1177,7 +1177,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!64 &854873300
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -1481,17 +1481,27 @@ MonoBehaviour:
   goalForwardDistance: 85
   goalHeightOffset: 6
   objectiveReachRadius: 7.5
+  resetHeightOffset: 3
+  pickupHeightAboveFlightLimit: 6
+  returnHeightAboveFlightLimit: 4
   missionHud: {fileID: 992484813}
+  toothCollectible: {fileID: 0}
+  returnCollectible: {fileID: 0}
   createRuntimeFallbacks: 0
   autoRestart: 1
   restartDelay: 2
   outboundObjective: Fly to the goal
   returnObjective: Return to the start point
   completedObjective: Mission complete
+  failedObjective: You crashed - resetting
   markerScale: 0
   markerBobAmplitude: 0
   markerBobFrequency: 0
   markerSpinSpeed: 45
+  beaconHeight: 100
+  beaconWidth: 30
+  labelHeightOffset: 15
+  labelFontSize: 48
   activeMarkerColor: {r: 1, g: 0.82, b: 0.15, a: 1}
   inactiveMarkerColor: {r: 0.35, g: 0.8, b: 1, a: 0.65}
   completedMarkerColor: {r: 0.35, g: 1, b: 0.5, a: 1}
@@ -2059,6 +2069,75 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ec536a7718376554185e4a856d5ae230, type: 3}
+--- !u!1 &2129845829
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2129845831}
+  - component: {fileID: 2129845830}
+  m_Layer: 0
+  m_Name: ProceduralCityStreamer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2129845830
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2129845829}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea8c62d83e244fe4bc3c3a8ef0c50cfb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProceduralCityStreamer
+  eagleController: {fileID: 0}
+  targetCamera: {fileID: 0}
+  buildingPrefab: {fileID: 4523851443403201096, guid: 5d92b378d3dd14975a170769ceef1436, type: 3}
+  chunkRadiusX: 3
+  chunkRadiusZ: 3
+  chunkSize: 72
+  fixedCityHeight: -8
+  forwardLookAhead: 52
+  forwardLookAheadFromSpeed: 28
+  chunkRefreshDistance: 24
+  blockCountPerChunk: 10
+  roadWidth: 7.5
+  buildingInset: 2.5
+  nearBandAltitude: 24
+  midBandAltitude: 16
+  farBandAltitude: 9
+  nearBandHeight: 34
+  midBandHeight: 20
+  farBandHeight: 11
+  roadColor: {r: 0.08, g: 0.09, b: 0.11, a: 1}
+  laneStripeColor: {r: 0.95, g: 0.77, b: 0.23, a: 1}
+  nearBuildingColor: {r: 0.74, g: 0.78, b: 0.86, a: 1}
+  midBuildingColor: {r: 0.48, g: 0.54, b: 0.64, a: 1}
+  farBuildingColor: {r: 0.28, g: 0.33, b: 0.4, a: 1}
+  shadowCastingMode: 0
+--- !u!4 &2129845831
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2129845829}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -17.20902, y: -0, z: 62.58511}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2138489260
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2178,3 +2257,4 @@ SceneRoots:
   - {fileID: 992484815}
   - {fileID: 705473211}
   - {fileID: 239411833}
+  - {fileID: 2129845831}

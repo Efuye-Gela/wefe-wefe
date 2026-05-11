@@ -197,7 +197,7 @@ public class EagleController : MonoBehaviour
             speedLinePropertyBlock = new MaterialPropertyBlock();
         }
 
-        SetBoostVisuals(false);
+        SetBoostVisuals(false, false);
 
         if (missionController != null)
             missionController.Initialize(this);
@@ -257,7 +257,7 @@ public class EagleController : MonoBehaviour
             creatureFlyingSystem.DeactivateFlight();
 
         SetControlledCameraState(false);
-        SetBoostVisuals(false);
+        SetBoostVisuals(false, false);
         UpdateAnimationState();
     }
 
@@ -409,16 +409,17 @@ public class EagleController : MonoBehaviour
         if (creatureFlyingSystem == null)
             return;
 
-        bool enableBoostFeedback = creatureFlyingSystem.IsBoosting || creatureFlyingSystem.NormalizedSpeed >= trailActivationSpeed;
-        SetBoostVisuals(enableBoostFeedback);
+        bool enableSpeedLines = creatureFlyingSystem.IsBoosting || creatureFlyingSystem.NormalizedSpeed >= trailActivationSpeed;
+        bool enableWingTrails = creatureFlyingSystem.IsDiving;
+        SetBoostVisuals(enableSpeedLines, enableWingTrails);
 
         float normalizedSpeed = creatureFlyingSystem.NormalizedSpeed;
 
         if (leftWingTrailRenderer != null)
-            leftWingTrailRenderer.time = Mathf.Lerp(0.0f, creatureFlyingSystem.IsBoosting ? boostTrailTime : Mathf.Max(cruiseTrailTime, defaultLeftTrailTime), normalizedSpeed);
+            leftWingTrailRenderer.time = Mathf.Lerp(0.0f, boostTrailTime, normalizedSpeed);
 
         if (rightWingTrailRenderer != null)
-            rightWingTrailRenderer.time = Mathf.Lerp(0.0f, creatureFlyingSystem.IsBoosting ? boostTrailTime : Mathf.Max(cruiseTrailTime, defaultRightTrailTime), normalizedSpeed);
+            rightWingTrailRenderer.time = Mathf.Lerp(0.0f, boostTrailTime, normalizedSpeed);
 
         if (speedLineParticleRenderer != null)
         {
@@ -460,26 +461,26 @@ public class EagleController : MonoBehaviour
         }
     }
 
-    private void SetBoostVisuals(bool enabled)
+    private void SetBoostVisuals(bool speedLinesEnabled, bool wingTrailsEnabled)
     {
         if (leftWingTrailRenderer != null)
         {
             leftWingTrailRenderer.enabled = true;
-            leftWingTrailRenderer.emitting = enabled;
-            if (!enabled)
+            leftWingTrailRenderer.emitting = wingTrailsEnabled;
+            if (!wingTrailsEnabled)
                 leftWingTrailRenderer.time = 0.0f;
         }
 
         if (rightWingTrailRenderer != null)
         {
             rightWingTrailRenderer.enabled = true;
-            rightWingTrailRenderer.emitting = enabled;
-            if (!enabled)
+            rightWingTrailRenderer.emitting = wingTrailsEnabled;
+            if (!wingTrailsEnabled)
                 rightWingTrailRenderer.time = 0.0f;
         }
 
         if (speedLineParticleRenderer != null)
-            speedLineParticleRenderer.enabled = enabled;
+            speedLineParticleRenderer.enabled = speedLinesEnabled;
     }
 
     private void HandleFlightActivationChanged(bool isActive)

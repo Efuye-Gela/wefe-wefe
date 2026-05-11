@@ -212,7 +212,7 @@ public sealed class BirdMobileControlsUI : MonoBehaviour
 
     private void EnsureEventSystem()
     {
-        EventSystem eventSystem = Object.FindObjectOfType<EventSystem>();
+        EventSystem eventSystem = Object.FindAnyObjectByType<EventSystem>();
         if (eventSystem == null)
         {
             GameObject eventSystemObject = new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));

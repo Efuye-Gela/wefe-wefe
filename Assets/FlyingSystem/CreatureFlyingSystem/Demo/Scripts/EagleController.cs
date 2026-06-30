@@ -443,11 +443,11 @@ public class EagleController : MonoBehaviour
         if (characterCamera == null)
             return;
 
-        Camera[] cameras = FindObjectsByType<Camera>(FindObjectsInactive.Include);
+        Camera[] cameras = FindObjectsByType<Camera>(FindObjectsInactive.Include, FindObjectsSortMode.None);
         foreach (Camera cameraInstance in cameras)
             cameraInstance.enabled = cameraInstance == characterCamera ? enabled : false;
 
-        AudioListener[] audioListeners = FindObjectsByType<AudioListener>(FindObjectsInactive.Include);
+        AudioListener[] audioListeners = FindObjectsByType<AudioListener>(FindObjectsInactive.Include, FindObjectsSortMode.None);
         foreach (AudioListener listener in audioListeners)
             listener.enabled = enabled && listener.gameObject == characterCamera.gameObject;
 
